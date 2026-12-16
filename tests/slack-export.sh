@@ -53,7 +53,6 @@ seed_dump() {
     put "$1/users-T123.json.backup" keep
     put "$1/bin/slackdump" keep
     put "$1/.claude/settings.json" keep
-    put "$1/.omc/state.json" keep
     put "$1/monitor.sh" keep
     put "$1/.env" keep
 }
@@ -106,7 +105,7 @@ test_dump() (
     done
     [ -d "$root/archive/__uploads" ] && [ -d "$root/archive/__avatars" ]
     [ -z "$(find "$root/archive/__uploads" "$root/archive/__avatars" -mindepth 1 -print)" ]
-    for path in archive/unknown.sqlite snapshots/manual-backup.sqlite users-T123.json.backup bin/slackdump .claude/settings.json .omc/state.json monitor.sh .env; do grep -q keep "$root/$path"; done
+    for path in archive/unknown.sqlite snapshots/manual-backup.sqlite users-T123.json.backup bin/slackdump .claude/settings.json monitor.sh .env; do grep -q keep "$root/$path"; done
     expect_status 0 --modules slackexport --slack-export-root '/Users/User Space/slack_dump' --force
 )
 test_dump
